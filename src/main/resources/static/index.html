@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statemint · bank statement PDF reader</title>
+  <meta name="description" content="Upload a bank statement PDF and get the account holder, balances and every transaction as clean data.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true">S</span>Statemint</a>
+      <span class="engine" id="engine">…</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="upload-view">
+      <h1>Read a bank statement in seconds</h1>
+      <p class="lede">Upload a statement PDF. Statemint finds the account holder, the opening and closing balances and every transaction, and checks that the numbers add up.</p>
+
+      <form id="upload" class="panel" novalidate>
+        <label class="drop" id="drop" for="file">
+          <input id="file" name="file" type="file" accept="application/pdf,.pdf" class="sr">
+          <span class="drop-ico" aria-hidden="true">⇪</span>
+          <span class="drop-main" id="drop-main"><b>Choose a PDF</b> or drop it here</span>
+          <span class="drop-sub" id="drop-sub">PDF only, up to 10 MB</span>
+        </label>
+
+        <div class="field hidden" id="pw-field">
+          <label for="password">PDF password</label>
+          <input id="password" name="password" type="password" autocomplete="off" placeholder="Often part of your name or date of birth">
+          <p class="hint" id="pw-hint"></p>
+        </div>
+
+        <p class="error hidden" id="upload-error" role="alert"></p>
+
+        <div class="actions">
+          <button type="submit" class="btn primary" id="go" disabled>Read statement</button>
+          <span class="muted small">No statement handy? <button type="button" class="link" id="try-sample">Try a sample</button> · <a href="api/v1/statements/sample.pdf?password=priya1990" download>locked sample</a> (password <code>priya1990</code>)</span>
+        </div>
+      </form>
+      <p class="privacy">🔒 Files are read in memory and never stored. <span id="ai-note"></span></p>
+    </section>
+
+    <section id="busy-view" class="hidden panel busy" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p><b id="busy-name">Reading…</b><br><span class="muted">Extracting text and finding the figures</span></p>
+    </section>
+
+    <section id="result-view" class="hidden" aria-live="polite"></section>
+  </main>
+
+  <footer class="wrap foot muted small">Statemint · <a href="api/v1/meta">API</a> · POST <code>/api/v1/statements/parse</code> with a <code>file</code> field</footer>
+  <script src="script.js"></script>
+</body>
+</html>

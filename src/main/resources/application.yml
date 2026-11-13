@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: statemint
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: ${PORT:8086}
+  address: ${STATEMINT_HOST:127.0.0.1}
+  tomcat:
+    max-swallow-size: 30MB
+  error:
+    include-message: never
+
+statemint:
+  max-pages: ${STATEMINT_MAX_PAGES:50}
+  parses-per-minute: ${STATEMINT_RATE:30}
+  llm:
+    # Any OpenAI-compatible endpoint. Empty key = built-in reader only.
+    api-key: ${STATEMINT_LLM_API_KEY:${GROQ_API_KEY:${OPENAI_API_KEY:}}}
+    base-url: ${STATEMINT_LLM_BASE_URL:https://api.groq.com/openai/v1}
+    model: ${STATEMINT_LLM_MODEL:llama-3.3-70b-versatile}
+    timeout-seconds: ${STATEMINT_LLM_TIMEOUT:30}
+    max-chars: 12000
