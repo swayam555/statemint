@@ -89,6 +89,10 @@ The example is shortened. Errors are `{status, error, message}`:
 | `STATEMINT_RATE` | `30` | Parses per minute per client |
 | `PORT` / `STATEMINT_HOST` | `8086` / `127.0.0.1` | Docker sets `0.0.0.0` |
 
+## Feature map
+
+[FEATURES.md](FEATURES.md) maps each feature of the reference PDF reader to where Statemint implements it and how it was tested.
+
 ## Tests
 
 `./mvnw test` runs 20 tests:
